@@ -1,0 +1,15 @@
+CREATE TABLE Persons (
+    PersonID INT AUTO_INCREMENT PRIMARY KEY,
+    FullName VARCHAR(100) NOT NULL,
+    City VARCHAR(100)
+);
+
+CREATE TABLE Hobbies (
+    HobbyID INT AUTO_INCREMENT PRIMARY KEY,
+    HobbyName VARCHAR(100) NOT NULL,
+    PersonID INT,
+    CONSTRAINT fk_person
+        FOREIGN KEY (PersonID)
+        REFERENCES Persons(PersonID)
+        ON DELETE CASCADE
+);
